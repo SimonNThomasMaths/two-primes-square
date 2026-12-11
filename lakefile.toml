@@ -1,0 +1,22 @@
+name = "two_primes_square"
+version = "0.1.0"
+defaultTargets = ["TwoPrimesSquare", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "4db97fd673f3ae9cf35fdb2f55872bfa1bbd5699"
+
+[[lean_lib]]
+name = "TwoPrimesSquare"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

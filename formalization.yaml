@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Every integer n >= 5 is the sum of two primes and a square"
+  description: >-
+    Lean 4 formalization that every integer n >= 5, and no smaller one, is
+    p + q + m^2 with p and q prime and m >= 1. It is conditional on three
+    explicit hypotheses: the Goldbach verification to 4*10^18 (Oliveira e
+    Silva, Herzog and Pardi), Helfgott's major-arc theorem with Gaussian
+    smoothing, and Helfgott's large sieve for primes. Integers below 10^36
+    follow from the Goldbach verification by square absorption. Integers from
+    10^36 on follow from an explicit form of Estermann's circle-method
+    argument.
+  authors:
+    - "Simon N. Thomas"
+  responsible_maintainers:
+    - "Simon N. Thomas"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11P55"]
+
+sources:
+  - title: "On the representations of a number as the sum of two primes and a square"
+    authors: ["T. Estermann"]
+    type: "paper"
+    id: "https://doi.org/10.1112/plms/s2-42.1.501"
+    location: "Proceedings of the London Mathematical Society (2) 42 (1937), 501-516"
+    relationship: "adapts"
+    note: >-
+      Original asymptotic result. The formalization follows its circle-method
+      structure with explicit constants.
+  - title: "Major arcs for Goldbach's problem"
+    authors: ["H. A. Helfgott"]
+    type: "paper"
+    id: "arXiv:1305.2897"
+    location: "https://arxiv.org/abs/1305.2897v4"
+    relationship: "background"
+    note: >-
+      Theorem 1.1 (Gaussian smoothing), with the main term as derived in the
+      proof of Lemma 4.1 and in (4.7). Basis for the explicit hypothesis HelfgottMajorArcsStatement, not a
+      theorem proved here. The main term is stated with the one-sided integral
+      of the Gaussian, as derived in the paper's Section 4; see
+      EXTERNAL_INPUTS.md.
+  - title: "The ternary Goldbach problem"
+    authors: ["H. A. Helfgott"]
+    type: "other"
+    id: "arXiv:1501.05438"
+    location: "https://arxiv.org/abs/1501.05438v2"
+    relationship: "background"
+    note: >-
+      Corollary 12.2.5, inequality (12.42), with the major arcs as in (10.5).
+      Basis for the explicit hypothesis HelfgottLargeSieveStatement, not a
+      theorem proved here. The Lean statement is weaker than the source: it
+      covers finitely supported sequences only, and c_E is rounded down.
+  - title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4*10^18"
+    authors: ["T. Oliveira e Silva", "S. Herzog", "S. Pardi"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S0025-5718-2013-02787-1"
+    location: "Mathematics of Computation 83 (2014), 2033-2060"
+    relationship: "background"
+    note: >-
+      Basis for the explicit hypothesis GoldbachUpTo (4 * 10 ^ 18), not a
+      computation reproduced here.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The main result is TwoPrimesSquareChallenge.isTwoPrimesSq_iff in
+    Solution.lean. It has two halves.
+    TwoPrimesSquareChallenge.isTwoPrimesSq_of_small, for 5 <= n < 10^36,
+    uses only the Goldbach hypothesis.
+    TwoPrimesSquareChallenge.isTwoPrimesSq_of_large, for N >= 10^36, uses
+    only the two Helfgott hypotheses. Exactly three propositions are explicit
+    theorem arguments. They are neither global axioms nor proved internally.
+    Proved internally: the singular-series and singular-integral bounds,
+    orthogonality and the arc decomposition, the Gauss-sum evaluation of the
+    local factors, Chebyshev's bound and the prime-mass bound, summation
+    by parts over the arcs with the large sieve, and an explicit sup bound
+    for the square sum off the arcs (Weyl's inequality and a residue-class
+    approximation), and with these the complete minor-arc estimate; the
+    expansion of e(an/q) in Dirichlet characters with both orthogonality
+    relations and Ramanujan's sum c_q(1) = mu(q), the reduction from the
+    primes of S to Helfgott's von Mangoldt sums via Mathlib's Chebyshev
+    bounds, the square-sum approximation on the arcs, the singular integral
+    by Fourier inversion, and with these the complete major-arc estimate.
+    The smaller analytic threshold 10^21 of the accompanying notes is not
+    formalized.
+  # This count excludes the three deliberate specification holes in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        Claude wrote and revised the Lean development with compiler feedback,
+        using Lean v4.37.0-rc2 and Mathlib commit
+        4db97fd673f3ae9cf35fdb2f55872bfa1bbd5699. Axiom audits used #print
+        axioms. Comparator was not run in that environment.
+      cost:
+        wall_time: "about 5 days of intermittent interactive sessions (6-10 December 2026)"
+        spend_usd: "subscription-based usage (Claude Pro plan)"
+        hardware: "Cloud workspace, 2 CPU cores"
+      prompting_notes: >-
+        "I chose the problem and asked Claude for proof strategies. I selected one of these strategies and asked Claude to attempt to write it up in lean. Over multiple sessions, I directed Claude to make appropriate corrections to the approach and to fill in the gaps in the proof."
+  spend_usd: "subscription-based usage (Claude Pro plan)"
+  notes: >-
+    All Lean code, the Python numerics in scripts/numerics and the repository
+    documentation were written by Claude. I chose the problem and strategy and directed the work
+    stage by stage.
+
+fidelity:
+  divergences: >-
+    Statement as intended; no divergence. Internally, the singular series is
+    defined in its arithmetic form (Legendre symbols) and bounded below by
+    3/5. The singular integral is bounded below by 1/4.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    No independent human review. Correctness of the proofs rests on the Lean
+    kernel. The author reviewed Challenge.lean: the definition IsTwoPrimesSq, the
+    three target statements, and the three hypothesis statements, which were
+    compared with the cited sources. The internal proof
+    development was not reviewed line by line by a human.
+
+alignment:
+  namespace: "TwoPrimesSquareChallenge"
+  statements:
+    - source: "Main theorem: n is p + q + m^2 (p, q prime, m >= 1) iff n >= 5"
+      lean: "TwoPrimesSquareChallenge.isTwoPrimesSq_iff"
+      module: "Solution"
+      status: "proved, conditional on the three explicit hypotheses"
+    - source: "Analytic half: every N >= 10^36"
+      lean: "TwoPrimesSquareChallenge.isTwoPrimesSq_of_large"
+      module: "Solution"
+      status: "proved, conditional on the two Helfgott hypotheses"
+    - source: "Computational half: every 5 <= n < 10^36"
+      lean: "TwoPrimesSquareChallenge.isTwoPrimesSq_of_small"
+      module: "Solution"
+      status: "proved, conditional on the Goldbach hypothesis only"
+
+acknowledgements: >-
+  Lean, Mathlib and Comparator provide the formalization and verification
+  infrastructure. Claude (Opus 5.5) was used to write the lean code.
