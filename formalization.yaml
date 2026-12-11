@@ -103,7 +103,7 @@ automation:
         Claude wrote and revised the Lean development with compiler feedback,
         using Lean v4.37.0-rc2 and Mathlib commit
         4db97fd673f3ae9cf35fdb2f55872bfa1bbd5699. Axiom audits used #print
-        axioms. Comparator was not run in that environment.
+        axioms. Comparator passed in GitHub Actions on 11/12/2026.
       cost:
         wall_time: "about 5 days of intermittent interactive sessions (6-10 December 2026)"
         spend_usd: "subscription-based usage (Claude Pro plan)"
@@ -130,7 +130,8 @@ review:
     kernel. The author reviewed Challenge.lean: the definition IsTwoPrimesSq, the
     three target statements, and the three hypothesis statements, which were
     compared with the cited sources. The internal proof
-    development was not reviewed line by line by a human.
+    development was not reviewed line by line by a human. Comparator passed in GitHub Actions on
+    11/12/2026.
 
 alignment:
   namespace: "TwoPrimesSquareChallenge"

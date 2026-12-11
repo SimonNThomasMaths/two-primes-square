@@ -14,12 +14,6 @@ The proof assumes three published results, which are explicit arguments of the t
    Theorem 1.1;
 3. `HelfgottLargeSieveStatement`, Helfgott, *The ternary Goldbach problem*, Corollary 12.2.5.
 
-**Status: the proof is complete, conditional on the three hypotheses above.** There is no `sorry` outside the three deliberate holes in
-`Challenge.lean`. All three Comparator targets depend only on `propext`,
-`Classical.choice` and `Quot.sound`. What remains before submission (checking the
-hypothesis statements against the sources, metadata, the Comparator run) is listed in
-`REMAINING_WORK.md`.
-
 ## The argument
 
 * **`n < 10^36`, square absorption.** Choose `m` with `n − m²` even and in `[4, 4·10^18]`,
